@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dummy BPJS API</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .warning {
+        background-color: rgb(255, 0, 0);
+        color: white;
+      }
+
+      main {
+        height: 100svh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+      }
+
+      main > div {
+        border: 1px solid;
+        padding: 1rem;
+        width: 100%;
+      }
+
+      .code-snippet {
+        background: rgb(215, 215, 215);
+        padding: 0.5rem;
+      }
+
+      main > div > ul {
+        padding-left: 2rem;
+      }
+
+      main > div > form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      @media screen and (min-width: 600px) {
+        main {
+          flex-direction: row;
+          padding: 5rem;
+          gap: 2rem;
+        }
+
+        main > div {
+          width: 30%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+        <h1>Dummy BPJS API</h1>
+        <p>A dummy API masquerading as BPJS. It serves two functions:</p>
+        <ul>
+          <li>
+            adding an NIK as a BPJS member (that form over there)
+            <span class="warning"
+              >If the same NIK already exists in the database, it will be
+              overwritten.</span
+            >
+          </li>
+          <li>
+            and checking whether an NIK is a BPJS member.
+            <br />
+            <div class="code-snippet">
+              <code>
+                POST /api/check-status <br />
+                { "NIK": "3312000011112222" } <br />
+                <br />
+                200 OK <br />
+                { "NIK": "331234567890", "full_name": "Asmara Jati",
+                "member": false, "active_until": "06-08-2026" } <br />
+                <br />
+                200 OK <br />
+                { "NIK": "3312000011110000", "member": "false" }
+              </code>
+            </div>
+          </li>
+        </ul>
+        <p>
+          This API is intended to be consumed by
+          <a href="https://hospital-information-system-gold.vercel.app"
+            >this Hospital Information System website.</a
+          >
+        </p>
+      </div>
+      <div>
+        <h2>Create A Member</h2>
+        <form action="/api/create-member" method="post">
+          <label for="nik">NIK</label>
+          <input type="number" name="nik" id="nik" />
+
+          <label for="full_name">Full Name</label>
+          <input type="text" name="full_name" id="full_name" />
+
+          <label for="active_until">End Date of Membership</label>
+          <input type="date" name="active_until" id="active_until" />
+
+          <button type="submit">Create Member</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>
