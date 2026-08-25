@@ -3,6 +3,10 @@ import { neon } from '@neondatabase/serverless';
 export async function POST(request) {
   try {
     const data = await request.json();
+    const authHeader = request.headers.get('authorization');
+    if (authHeader !== process.env.CONS_ID) {
+      return new Response(JSON.stringify({ message: "Your cons id is invalid" }), { status: 403, headers: { "Content-Type": "application/json" } });
+    }
     const nik = data.NIK || data.nik;
 
     if (!nik) {

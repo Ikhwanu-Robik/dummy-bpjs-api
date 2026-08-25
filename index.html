@@ -79,14 +79,18 @@
             <div class="code-snippet">
               <code>
                 POST /api/check-status <br />
-                { "NIK": "3312000011112222" } <br />
+                Headers: {Authorization: "Cons-Id googoogaga"}<br />
+                Body: { "NIK": "3312000011112222" } <br />
                 <br />
                 200 OK <br />
                 { "NIK": "331234567890", "full_name": "Asmara Jati",
                 "member": true, "active_until": "06-08-2026" } <br />
                 <br />
                 200 OK <br />
-                { "NIK": "3312000011110000", "member": "false" }
+                { "NIK": "3312000011110000", "member": "false" } <br />
+                <br />
+                403 Forbidden <br />
+                { "message": "Your cons id is invalid"}
               </code>
             </div>
           </li>
